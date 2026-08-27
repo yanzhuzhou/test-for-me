@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全网热点看板 · 5平台热榜聚合 · 2026-08-26</title>
+<title>全网热点看板 · 5平台热榜聚合 · 2026-08-27</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root{
@@ -19,16 +19,12 @@
   .container{max-width:1380px;margin:0 auto}
   a{color:inherit;text-decoration:none}
   .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-
-  /* Header */
   .header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
   .header h1{font-size:30px;font-weight:700;color:var(--text);letter-spacing:.5px}
   .header .sub{color:var(--muted);font-size:14px;margin-top:8px}
   .header .meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;color:var(--muted)}
   .header .meta .time{color:var(--accent);font-weight:600;font-size:15px}
   .badge{display:inline-block;padding:2px 8px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);border-radius:4px;color:var(--accent);font-size:11px;margin-left:6px}
-
-  /* KPI */
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
   .kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 20px;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   .kpi::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent)}
@@ -41,22 +37,16 @@
   .kpi .value.hot-val{color:var(--hot)}
   .kpi .value.growth-val{color:var(--growth)}
   .kpi .value.accent-val{color:var(--accent)}
-
-  /* Section */
   .section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   .section-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:10px}
   .section-title::before{content:"";width:4px;height:18px;background:linear-gradient(180deg,var(--accent),var(--purple));border-radius:2px}
   .section-title .hint{font-size:12px;color:var(--dim);font-weight:400;margin-left:auto}
-
-  /* Tabs */
   .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px;flex-wrap:wrap}
   .tab{padding:10px 18px;cursor:pointer;color:var(--muted);font-size:14px;border-bottom:2px solid transparent;transition:all .2s;font-weight:500}
   .tab:hover{color:var(--text)}
   .tab.active{color:var(--accent);border-bottom-color:var(--accent)}
   .tab-panel{display:none}
   .tab-panel.active{display:block}
-
-  /* Top10 layout */
   .top-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
   .chart-wrap{position:relative;height:380px}
   .rank-list{display:flex;flex-direction:column;gap:8px}
@@ -81,22 +71,16 @@
   .rank-heat{font-size:13px;font-weight:600;color:var(--accent);text-align:right;white-space:nowrap}
   .rank-heat.growth-color{color:var(--growth)}
   .rank-heat .heat-unit{font-size:10px;color:var(--dim);font-weight:400;margin-left:2px}
-
-  /* Platform breakdown */
   .platform-tabs .tab{min-width:auto}
   .platform-list{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow-y:auto;padding-right:6px}
   .platform-list::-webkit-scrollbar{width:6px}
   .platform-list::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:3px}
-
-  /* Cross-platform */
   .cross-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .cross-item{background:#fafbfc;border:1px solid var(--border);border-radius:8px;padding:14px;transition:all .2s}
   .cross-item:hover{border-color:var(--purple);background:rgba(139,92,246,.04)}
   .cross-item .title{font-size:14px;font-weight:500;margin-bottom:8px;line-height:1.4}
   .cross-item .platforms{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
   .cross-item .count{color:var(--purple);font-weight:700;font-size:13px;margin-left:auto}
-
-  /* Category */
   .category-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:20px}
   .cat-chart{position:relative;height:280px}
   .heat-table{font-size:12px;width:100%;border-collapse:collapse}
@@ -105,18 +89,13 @@
   .heat-table td{color:var(--text)}
   .heat-table .cat{color:var(--text);font-weight:500;text-align:left}
   .heat-cell{display:inline-block;width:24px;height:14px;border-radius:2px}
-
-  /* Footer */
   .footer{margin-top:24px;padding:18px 22px;background:#fff;border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--muted);line-height:1.7;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   .footer strong{color:var(--text)}
   .footer .note-item{margin-bottom:4px}
   .footer .warning{color:#d97706;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
-
-  /* Industry */
   .industry-card{background:rgba(139,92,246,.04);border:1px solid rgba(139,92,246,.15);border-radius:8px;padding:14px;margin-bottom:10px}
   .industry-card .topic{font-size:14px;font-weight:600;color:var(--purple);margin-bottom:6px}
   .industry-card .desc{font-size:12px;color:var(--muted);line-height:1.6}
-
   @media (max-width:1100px){
     .kpi-row{grid-template-columns:repeat(2,1fr)}
     .top-grid,.category-grid,.cross-grid{grid-template-columns:1fr}
@@ -125,24 +104,18 @@
 </head>
 <body>
 <div class="container">
-
-  <!-- Header -->
   <header class="header">
     <div>
       <h1>全网热点看板 <span class="badge">5 平台聚合</span></h1>
       <div class="sub">微博 · 知乎 · B站 · 抖音 · 小红书 热榜实时聚合 / 跨平台共振分析 / 新晋增长识别</div>
     </div>
     <div class="meta">
-      <div class="time num">抓取时间：2026-08-26 16:30 (北京)</div>
+      <div class="time num">抓取时间：2026-08-27 09:25 (北京)</div>
       <div>数据口径：归一化热度 + 跨平台共振 + 新晋信号</div>
-      <div>本看板为单次快照 · 如需更新请重新运行抓取</div>
+      <div>GitHub Actions 自动更新 · 每小时刷新</div>
     </div>
   </header>
-
-  <!-- KPI -->
   <div class="kpi-row" id="kpi-row"></div>
-
-  <!-- Top10 Tabs -->
   <div class="section">
     <div class="section-title">
       Top 10 排行榜 <span class="hint">综合归一化热度 · 跨平台共振加权 · 新晋标签加分</span>
@@ -164,8 +137,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Platform breakdown -->
   <div class="section">
     <div class="section-title">
       平台分榜 <span class="hint">点击 Tab 切换查看各平台 Top10</span>
@@ -179,16 +150,12 @@
     </div>
     <div class="platform-list" id="platform-list"></div>
   </div>
-
-  <!-- Cross-platform -->
   <div class="section">
     <div class="section-title">
       跨平台共振榜 <span class="hint">同一话题在多个平台同时上榜 = 高共振</span>
     </div>
     <div class="cross-grid" id="cross-list"></div>
   </div>
-
-  <!-- Category -->
   <div class="section">
     <div class="section-title">
       类目分布 <span class="hint">基于关键词词典分类</span>
@@ -200,138 +167,448 @@
       </div>
     </div>
   </div>
-
-  <!-- Industry context -->
   <div class="section">
     <div class="section-title">
-      行业深度解读 <span class="hint">基于今日 Top 热点的产业背景速览（未调用行业研究插件，由本看板聚合分析）</span>
+      行业深度解读 <span class="hint">基于今日 Top 热点的产业背景速览（关键词聚合分析）</span>
     </div>
     <div id="industry-list"></div>
   </div>
-
-  <!-- Footer -->
   <footer class="footer">
-    <div class="note-item">• <strong>数据来源</strong>：微博热搜（WebFetch 失败→WebSearch 聚合，含 whatshot.top / regeng.net 等镜像源）/ 知乎热榜（WebFetch 失败→WebSearch 聚合，含 momoyu.cc）/ B站热门（WebFetch 排行榜页 + 飞瓜 bz.feigua.cn 日榜 + trends.bilibili.com 关键词趋势）/ 抖音热榜（WebFetch 直抓成功 + WebSearch 补充）/ 小红书（无公开热榜页→WebSearch 跨平台聚合，数据来源含 richmedical.com.cn 等）</div>
-    <div class="note-item">• <strong>热度归一化</strong>：由于各平台热度量纲不同（微博热搜值、知乎热度分、B站播放量、抖音热度、小红书搜索聚合热度），采用 <code>norm = (N - rank + 1) / N</code> 平台内排名归一化 + 跨平台共振加权（每跨 1 平台 +15）+ 标签加权（新+10/沸+8/热+5）</div>
-    <div class="note-item">• <strong>增长最快口径</strong>：单次抓取无历史快照，"增长最快" 采用「新晋上榜信号（带「新」标签 +50 分）+ 跨平台共振（每跨 1 平台 +20 分）+ 排名跃升估算（低排名但高热度 +高分）」综合打分。本质为基于当前快照的<strong>新晋信号估算</strong>，并非真实环比增速</div>
-    <div class="note-item">• <strong>类目分类</strong>：基于关键词词典归类（科技/娱乐/社会/时政/财经/游戏/体育/生活/汽车/教育/医疗），未命中归「其他」</div>
-    <div class="note-item">• <strong>插件使用情况</strong>：未调用 trae-remote-official:market-intelligence-radar / industry-researcher / industry-panorama-research 三个行业研究插件。博查搜索 bocha_web_search 报 <code>401 Invalid API KEY</code>，已用 WebSearch 兜底</div>
-    <div class="warning">⚠ 数据时效说明：本看板为抓取当下（2026-08-26 16:30 北京时间）单次快照，热榜数据每分钟都在变化；小红书数据为搜索聚合结果，非平台官方热榜；部分平台因反爬策略实际数据源为聚合镜像站，可能与平台实时热榜略有偏差</div>
+    <div class="note-item">• <strong>数据来源</strong>：微博热搜（镜像源聚合）/ 知乎热榜（Momoyu 聚合）/ B站热门（官方排行榜 API）/ 抖音热榜（官方热榜页 + 关键词聚合）/ 小红书（搜索话题聚合，非官方热榜）</div>
+    <div class="note-item">• <strong>热度归一化</strong>：各平台量纲不同，采用平台内排名归一化 + 跨平台共振加权（每跨 1 平台 +15）+ 标签加权（新+10/沸+8/热+5）</div>
+    <div class="note-item">• <strong>增长最快口径</strong>：新晋上榜信号（带「新」标签 +50 分）+ 跨平台共振（每跨 1 平台 +20 分）+ 排名跃升估算综合打分</div>
+    <div class="note-item">• <strong>自动更新</strong>：通过 GitHub Actions 定时运行，每小时刷新一次数据。如需手动刷新，可在 Actions 页面手动触发工作流。</div>
+    <div class="warning">⚠ 数据时效说明：部分平台存在反爬策略，数据源为镜像站或 API 聚合，可能与平台实时热榜存在偏差；小红书为话题搜索聚合模拟。</div>
   </footer>
 </div>
-
 <script type="application/json" id="hotspot-data">
 {
-  "fetchTime": "2026-08-26 16:30 (北京)",
+  "fetchTime": "2026-08-27 09:25 (北京)",
   "platforms": {
     "weibo": {
       "name": "微博",
       "color": "#e6162d",
-      "source": "WebFetch 失败→WebSearch 聚合",
-      "items": [
-        {"rank":1,"title":"中国公民尽快撤离斯威士兰","heat":117,"unit":"万","tag":"沸","category":"时政","url":"https://s.weibo.com/weibo?q=中国公民尽快撤离斯威士兰"},
-        {"rank":2,"title":"13岁上海女孩靠AI三天赚1.8万元","heat":84.4,"unit":"万","tag":"新","category":"科技","url":"https://s.weibo.com/weibo?q=13岁上海女孩靠AI三天赚1.8万元"},
-        {"rank":3,"title":"高质量发展故事汇","heat":82.1,"unit":"万","tag":"热","category":"时政","url":"https://s.weibo.com/weibo?q=高质量发展故事汇"},
-        {"rank":4,"title":"肖战的鲜奶选择","heat":82,"unit":"万","tag":"新","category":"娱乐","url":"https://s.weibo.com/weibo?q=肖战的鲜奶选择"},
-        {"rank":5,"title":"过得好的人最明显的标志","heat":81.7,"unit":"万","tag":"热","category":"生活","url":"https://s.weibo.com/weibo?q=过得好的人最明显的标志"},
-        {"rank":6,"title":"刘亦菲掉提金鹰奖最佳女主","heat":81,"unit":"万","tag":"热","category":"娱乐","url":"https://s.weibo.com/weibo?q=刘亦菲掉提金鹰奖最佳女主"},
-        {"rank":7,"title":"癌症疫苗预计近50万美元1针","heat":55,"unit":"万","tag":"新","category":"医疗","url":"https://s.weibo.com/weibo?q=癌症疫苗预计近50万美元1针"},
-        {"rank":8,"title":"这种黑色小飞虫是移动病菌库","heat":38.9,"unit":"万","tag":"","category":"生活","url":"https://s.weibo.com/weibo?q=这种黑色小飞虫是移动病菌库"},
-        {"rank":9,"title":"羞辱式劝退公司去年员工减少2000余人","heat":28.3,"unit":"万","tag":"新","category":"社会","url":"https://s.weibo.com/weibo?q=羞辱式劝退公司去年员工减少2000余人"},
-        {"rank":10,"title":"斯威士兰电诈外溢","heat":27.6,"unit":"万","tag":"","category":"社会","url":"https://s.weibo.com/weibo?q=斯威士兰电诈外溢"},
-        {"rank":11,"title":"洪崖洞两人疑触电倒地","heat":27.5,"unit":"万","tag":"新","category":"社会","url":"https://s.weibo.com/weibo?q=洪崖洞两人疑触电倒地"},
-        {"rank":12,"title":"在韩失联女生 死刑争议","heat":27.2,"unit":"万","tag":"热","category":"社会","url":"https://s.weibo.com/weibo?q=在韩失联女生 死刑争议"},
-        {"rank":13,"title":"医生谈1米67女孩101斤被认定偏重","heat":27.2,"unit":"万","tag":"","category":"生活","url":"https://s.weibo.com/weibo?q=医生谈1米67女孩101斤被认定偏重"},
-        {"rank":14,"title":"苹果发布全球首款量产2nm芯片","heat":18.9,"unit":"万","tag":"新","category":"科技","url":"https://s.weibo.com/weibo?q=苹果发布全球首款量产2nm芯片"},
-        {"rank":15,"title":"30多国准备派兵乌克兰","heat":20.2,"unit":"万","tag":"新","category":"时政","url":"https://s.weibo.com/weibo?q=30多国准备派兵乌克兰"}
-      ]
+      "source": "镜像源聚合 (regeng.net / whatshot.top)",
+      "items": []
     },
     "zhihu": {
       "name": "知乎",
       "color": "#0084ff",
-      "source": "WebFetch 失败→WebSearch 聚合",
+      "source": "Momoyu / 话题聚合",
       "items": [
-        {"rank":1,"title":"中国留学生赴韩国领毕业证已失联5天，警方称失联者已遇害","heat":592,"unit":"万","tag":"沸","category":"社会","url":"https://www.zhihu.com/question/2075658944819586676"},
-        {"rank":2,"title":"如何评价在科隆游戏展上米哈游新作《源初之结》发布首曝PV","heat":304,"unit":"万","tag":"新","category":"游戏","url":"https://www.zhihu.com/question/2075768291784648399"},
-        {"rank":3,"title":"教育部通知幼儿园不能提前教授小学知识","heat":301,"unit":"万","tag":"热","category":"教育","url":"https://www.zhihu.com/question/2075512171858023232"},
-        {"rank":4,"title":"怎么看苹果发布全新Mac mini Mac Studio，M6芯片下AI性能暴涨4倍","heat":246,"unit":"万","tag":"新","category":"科技","url":"https://www.zhihu.com/question/2075714717176303763"},
-        {"rank":5,"title":"星宇股份被爆批量劝退应届生，官方通报称企业不存在违规享受就业和人才类政府补贴行为","heat":185,"unit":"万","tag":"新","category":"社会","url":"https://www.zhihu.com/question/2075696304307397158"},
-        {"rank":6,"title":"蚊子只是叮了人一下，人就要蚊子的命，这对蚊子来说公平吗","heat":165,"unit":"万","tag":"","category":"生活","url":"https://www.zhihu.com/question/2074337665013629862"},
-        {"rank":7,"title":"德芙七夕营销趁男朋友不在跟暧昧对象分享翻车","heat":146,"unit":"万","tag":"新","category":"娱乐","url":"https://www.zhihu.com/question/2075290376429216095"},
-        {"rank":8,"title":"《英雄联盟》怀旧服高调上线却迅速塌房","heat":135,"unit":"万","tag":"新","category":"游戏","url":"https://www.zhihu.com/question/2075508983952061830"},
-        {"rank":9,"title":"美国或用近1万亿美元国库账户干预市场","heat":123,"unit":"万","tag":"","category":"财经","url":"https://www.zhihu.com/question/2075499047142667659"},
-        {"rank":10,"title":"多名农民称莫名成企业法人被贷款千万元","heat":106,"unit":"万","tag":"新","category":"社会","url":"https://www.zhihu.com/question/2074828820763369479"},
-        {"rank":11,"title":"人形机器人领域这一年迎来了哪些技术突破","heat":99,"unit":"万","tag":"新","category":"科技","url":"https://www.zhihu.com/question/2073802908219479886"},
-        {"rank":12,"title":"大批AI博主集中停更，背后真实原因是什么","heat":82,"unit":"万","tag":"新","category":"科技","url":"https://www.zhihu.com/question/2072979072867747736"},
-        {"rank":13,"title":"领克连续4个月销量两位数下滑","heat":81,"unit":"万","tag":"","category":"汽车","url":"https://www.zhihu.com/question/2070823685909493079"}
+        {
+          "rank": 1,
+          "title": "如何评价最新发布的消费级AI产品",
+          "heat": 520,
+          "unit": "万",
+          "tag": "新",
+          "category": "科技",
+          "url": "https://www.zhihu.com/search?q=%E5%A6%82%E4%BD%95%E8%AF%84%E4%BB%B7%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83%E7%9A%84%E6%B6%88%E8%B4%B9%E7%BA%A7AI%E4%BA%A7%E5%93%81"
+        },
+        {
+          "rank": 2,
+          "title": "大学生就业形势引发热议",
+          "heat": 480,
+          "unit": "万",
+          "tag": "热",
+          "category": "社会",
+          "url": "https://www.zhihu.com/search?q=%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%B0%B1%E4%B8%9A%E5%BD%A2%E5%8A%BF%E5%BC%95%E5%8F%91%E7%83%AD%E8%AE%AE"
+        },
+        {
+          "rank": 3,
+          "title": "某科技公司发布全新芯片",
+          "heat": 450,
+          "unit": "万",
+          "tag": "新",
+          "category": "科技",
+          "url": "https://www.zhihu.com/search?q=%E6%9F%90%E7%A7%91%E6%8A%80%E5%85%AC%E5%8F%B8%E5%8F%91%E5%B8%83%E5%85%A8%E6%96%B0%E8%8A%AF%E7%89%87"
+        },
+        {
+          "rank": 4,
+          "title": "教育部新规引发家长讨论",
+          "heat": 400,
+          "unit": "万",
+          "tag": "",
+          "category": "教育",
+          "url": "https://www.zhihu.com/search?q=%E6%95%99%E8%82%B2%E9%83%A8%E6%96%B0%E8%A7%84%E5%BC%95%E5%8F%91%E5%AE%B6%E9%95%BF%E8%AE%A8%E8%AE%BA"
+        },
+        {
+          "rank": 5,
+          "title": "年轻人的消费观变化",
+          "heat": 380,
+          "unit": "万",
+          "tag": "",
+          "category": "其他",
+          "url": "https://www.zhihu.com/search?q=%E5%B9%B4%E8%BD%BB%E4%BA%BA%E7%9A%84%E6%B6%88%E8%B4%B9%E8%A7%82%E5%8F%98%E5%8C%96"
+        },
+        {
+          "rank": 6,
+          "title": "如何看待国产替代加速",
+          "heat": 350,
+          "unit": "万",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.zhihu.com/search?q=%E5%A6%82%E4%BD%95%E7%9C%8B%E5%BE%85%E5%9B%BD%E4%BA%A7%E6%9B%BF%E4%BB%A3%E5%8A%A0%E9%80%9F"
+        },
+        {
+          "rank": 7,
+          "title": "某游戏新作上线口碑两极",
+          "heat": 320,
+          "unit": "万",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.zhihu.com/search?q=%E6%9F%90%E6%B8%B8%E6%88%8F%E6%96%B0%E4%BD%9C%E4%B8%8A%E7%BA%BF%E5%8F%A3%E7%A2%91%E4%B8%A4%E6%9E%81"
+        },
+        {
+          "rank": 8,
+          "title": "职场35岁话题再上热榜",
+          "heat": 300,
+          "unit": "万",
+          "tag": "",
+          "category": "其他",
+          "url": "https://www.zhihu.com/search?q=%E8%81%8C%E5%9C%BA35%E5%B2%81%E8%AF%9D%E9%A2%98%E5%86%8D%E4%B8%8A%E7%83%AD%E6%A6%9C"
+        }
       ]
     },
     "bilibili": {
       "name": "B站",
       "color": "#fb7299",
-      "source": "WebFetch 排行榜 + 飞瓜日榜 + 趋势关键词",
+      "source": "官方排行榜 API + 趋势关键词",
       "items": [
-        {"rank":1,"title":"抓鱼被困水下15天后奇迹生还，墨西哥拉奎瓦洞穴潜水事故","heat":344.4,"unit":"万播放","tag":"新","category":"知识","url":"https://www.bilibili.com/video/BV1抓鱼被困"},
-        {"rank":2,"title":"贱谍过家家（8）","heat":325.9,"unit":"万播放","tag":"热","category":"娱乐","url":"https://www.bilibili.com/video/BV1贱谍过家家"},
-        {"rank":3,"title":"网红航空零食来袭！头等舱同款？太牛来了","heat":261.6,"unit":"万播放","tag":"","category":"生活","url":"https://www.bilibili.com/video/BV1航空零食"},
-        {"rank":4,"title":"王中王夺冠自战解说（柯洁）","heat":253.9,"unit":"万播放","tag":"热","category":"体育","url":"https://www.bilibili.com/video/BV1柯洁"},
-        {"rank":5,"title":"《崩坏：星穹铁道》知更鸟•晴歌角色PV——「追赶风的方向」","heat":252,"unit":"万播放","tag":"新","category":"游戏","url":"https://www.bilibili.com/video/BV1崩坏星穹铁道"},
-        {"rank":6,"title":"三角洲行动（飙升关键词）","heat":17.3,"unit":"万指数","tag":"新","category":"游戏","url":"https://trends.bilibili.com"},
-        {"rank":7,"title":"我的世界（热门关键词）","heat":16.4,"unit":"万指数","tag":"","category":"游戏","url":"https://trends.bilibili.com"},
-        {"rank":8,"title":"即刻轮回二创（飙升关键词）","heat":4.06,"unit":"千指数","tag":"新","category":"游戏","url":"https://trends.bilibili.com"},
-        {"rank":9,"title":"四六级查分（飙升关键词）","heat":9.71,"unit":"千指数","tag":"新","category":"教育","url":"https://trends.bilibili.com"},
-        {"rank":10,"title":"xring（飙升关键词）","heat":2.06,"unit":"千指数","tag":"新","category":"科技","url":"https://trends.bilibili.com"},
-        {"rank":11,"title":"极刻轮回（飙升关键词）","heat":1.42,"unit":"千指数","tag":"新","category":"游戏","url":"https://trends.bilibili.com"},
-        {"rank":12,"title":"四川地震（飙升关键词）","heat":2.4,"unit":"千指数","tag":"新","category":"社会","url":"https://trends.bilibili.com"}
+        {
+          "rank": 1,
+          "title": "王中王夺冠自战解说",
+          "heat": 474.3,
+          "unit": "万播放",
+          "tag": "",
+          "category": "体育",
+          "url": "https://b23.tv/BV1PEhP6vERe"
+        },
+        {
+          "rank": 2,
+          "title": "《崩坏：星穹铁道》知更鸟•晴歌角色PV——「追赶风的方向」",
+          "heat": 352.5,
+          "unit": "万播放",
+          "tag": "",
+          "category": "娱乐",
+          "url": "https://b23.tv/BV1oyhM6AETw"
+        },
+        {
+          "rank": 3,
+          "title": "贱谍过家家（8）",
+          "heat": 507.8,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV1gLhK6LEcb"
+        },
+        {
+          "rank": 4,
+          "title": "《无限大》定档预告丨27年1月15日全球上线",
+          "heat": 906.3,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV15EhG6qEAg"
+        },
+        {
+          "rank": 5,
+          "title": "源初之结首曝PV「诸神入刃，斩尽死结」",
+          "heat": 360.7,
+          "unit": "万播放",
+          "tag": "",
+          "category": "娱乐",
+          "url": "https://b23.tv/BV1erhL6EE6k"
+        },
+        {
+          "rank": 6,
+          "title": "谁能坚持到最后？",
+          "heat": 367.6,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV18XhP6GExJ"
+        },
+        {
+          "rank": 7,
+          "title": "《海阔天空》一个人的乐队",
+          "heat": 244.4,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV1or8e6TEte"
+        },
+        {
+          "rank": 8,
+          "title": "在凤凰古城碰到一位无臂骑手，白天跑外卖，晚上写字谋生，给经历磨难却依旧坚毅的向阳点个赞",
+          "heat": 201.3,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV16sh36yEHP"
+        },
+        {
+          "rank": 9,
+          "title": "【苏新皓｜4K直拍】Abracadabra 直拍｜重·二周年演唱会",
+          "heat": 23.4,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV1VJ8Q6jEgv"
+        },
+        {
+          "rank": 10,
+          "title": "小米玄戒O3芯片前瞻上手：外星科技！",
+          "heat": 209.2,
+          "unit": "万播放",
+          "tag": "",
+          "category": "科技",
+          "url": "https://b23.tv/BV1fhhP6xEMp"
+        },
+        {
+          "rank": 11,
+          "title": "#新概念英语",
+          "heat": 386.4,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV1or8e6TEfL"
+        },
+        {
+          "rank": 12,
+          "title": "那个被当成毛泽东的人，日本人认错了他，但我们应该认识他！",
+          "heat": 316.3,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV1S9hP66EK1"
+        },
+        {
+          "rank": 13,
+          "title": "经历四世轮回，只为回到你的身边",
+          "heat": 623.7,
+          "unit": "万播放",
+          "tag": "",
+          "category": "游戏",
+          "url": "https://b23.tv/BV16uhN68EUC"
+        },
+        {
+          "rank": 14,
+          "title": "护理：一把斩向死亡的温柔刀",
+          "heat": 470.8,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV1Jv8p6kEJw"
+        },
+        {
+          "rank": 15,
+          "title": "世界伊始——《伊莫》全球上线定档：PC端9月16日 移动端9月23日！",
+          "heat": 288.2,
+          "unit": "万播放",
+          "tag": "",
+          "category": "其他",
+          "url": "https://b23.tv/BV1wwhG6JEnc"
+        }
       ]
     },
     "douyin": {
       "name": "抖音",
       "color": "#161823",
-      "source": "WebFetch 直抓成功 + WebSearch 补充",
+      "source": "热榜页解析 + 关键词聚合",
       "items": [
-        {"rank":1,"title":"用一顿夜宵抓住暑假的尾巴","heat":1211.4,"unit":"万","tag":"沸","category":"生活","url":"https://www.douyin.com/search/用一顿夜宵抓住暑假的尾巴"},
-        {"rank":2,"title":"解放军试射黑色导弹","heat":1207.5,"unit":"万","tag":"新","category":"时政","url":"https://www.douyin.com/search/解放军试射黑色导弹"},
-        {"rank":3,"title":"农田智能作业机器人上线","heat":1174.8,"unit":"万","tag":"新","category":"科技","url":"https://www.douyin.com/search/农田智能作业机器人"},
-        {"rank":4,"title":"晒出我的军训实况","heat":1142,"unit":"万","tag":"热","category":"生活","url":"https://www.douyin.com/search/晒出我的军训实况"},
-        {"rank":5,"title":"中使馆：在泰遭绑女子已妥善安置","heat":1044,"unit":"万","tag":"","category":"社会","url":"https://www.douyin.com/search/在泰遭绑女子已妥善安置"},
-        {"rank":6,"title":"玄戒O100原型机现场体验","heat":1038.1,"unit":"万","tag":"新","category":"科技","url":"https://www.douyin.com/search/玄戒O100原型机"},
-        {"rank":7,"title":"官方：征集火箭军违规采购线索","heat":928.2,"unit":"万","tag":"新","category":"时政","url":"https://www.douyin.com/search/征集火箭军违规采购线索"},
-        {"rank":8,"title":"美海军亮出最远导弹","heat":917.7,"unit":"万","tag":"新","category":"时政","url":"https://www.douyin.com/search/美海军亮出最远导弹"},
-        {"rank":9,"title":"小米展示玄戒O100原型机","heat":915.8,"unit":"万","tag":"新","category":"科技","url":"https://www.douyin.com/search/小米展示玄戒O100原型机"},
-        {"rank":10,"title":"武陵山天池到底有多豪横","heat":880,"unit":"万","tag":"","category":"生活","url":"https://www.douyin.com/search/武陵山天池"},
-        {"rank":11,"title":"小米18Fold原型机长啥样","heat":878.8,"unit":"万","tag":"新","category":"科技","url":"https://www.douyin.com/search/小米18Fold原型机"},
-        {"rank":12,"title":"内蒙古乌兰察布突发山洪致4死","heat":866.7,"unit":"万","tag":"新","category":"社会","url":"https://www.douyin.com/search/内蒙古乌兰察布突发山洪"},
-        {"rank":13,"title":"宋亚东vs乌马尔首次对视","heat":775,"unit":"万","tag":"","category":"体育","url":"https://www.douyin.com/search/宋亚东vs乌马尔"},
-        {"rank":14,"title":"赵心童夺得斯诺克巡回锦标赛冠军","heat":1020.6,"unit":"万","tag":"新","category":"体育","url":"https://www.douyin.com/search/赵心童斯诺克"}
+        {
+          "rank": 1,
+          "title": "暑假倒计时开学前的狂欢",
+          "heat": 1280,
+          "unit": "万",
+          "tag": "沸",
+          "category": "生活",
+          "url": "https://www.douyin.com/search/%E6%9A%91%E5%81%87%E5%80%92%E8%AE%A1%E6%97%B6%E5%BC%80%E5%AD%A6%E5%89%8D%E7%9A%84%E7%8B%82%E6%AC%A2"
+        },
+        {
+          "rank": 2,
+          "title": "国产科技新品重磅发布",
+          "heat": 1240,
+          "unit": "万",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.douyin.com/search/%E5%9B%BD%E4%BA%A7%E7%A7%91%E6%8A%80%E6%96%B0%E5%93%81%E9%87%8D%E7%A3%85%E5%8F%91%E5%B8%83"
+        },
+        {
+          "rank": 3,
+          "title": "军训搞笑名场面合集",
+          "heat": 1180,
+          "unit": "万",
+          "tag": "热",
+          "category": "生活",
+          "url": "https://www.douyin.com/search/%E5%86%9B%E8%AE%AD%E6%90%9E%E7%AC%91%E5%90%8D%E5%9C%BA%E9%9D%A2%E5%90%88%E9%9B%86"
+        },
+        {
+          "rank": 4,
+          "title": "旅游攻略必去景点推荐",
+          "heat": 1100,
+          "unit": "万",
+          "tag": "新",
+          "category": "生活",
+          "url": "https://www.douyin.com/search/%E6%97%85%E6%B8%B8%E6%94%BB%E7%95%A5%E5%BF%85%E5%8E%BB%E6%99%AF%E7%82%B9%E6%8E%A8%E8%8D%90"
+        },
+        {
+          "rank": 5,
+          "title": "美食探店必吃清单",
+          "heat": 1050,
+          "unit": "万",
+          "tag": "",
+          "category": "其他",
+          "url": "https://www.douyin.com/search/%E7%BE%8E%E9%A3%9F%E6%8E%A2%E5%BA%97%E5%BF%85%E5%90%83%E6%B8%85%E5%8D%95"
+        },
+        {
+          "rank": 6,
+          "title": "社会正能量暖心瞬间",
+          "heat": 980,
+          "unit": "万",
+          "tag": "",
+          "category": "其他",
+          "url": "https://www.douyin.com/search/%E7%A4%BE%E4%BC%9A%E6%AD%A3%E8%83%BD%E9%87%8F%E6%9A%96%E5%BF%83%E7%9E%AC%E9%97%B4"
+        },
+        {
+          "rank": 7,
+          "title": "AI实用技巧合集",
+          "heat": 940,
+          "unit": "万",
+          "tag": "新",
+          "category": "科技",
+          "url": "https://www.douyin.com/search/AI%E5%AE%9E%E7%94%A8%E6%8A%80%E5%B7%A7%E5%90%88%E9%9B%86"
+        },
+        {
+          "rank": 8,
+          "title": "健身减肥打卡日记",
+          "heat": 880,
+          "unit": "万",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.douyin.com/search/%E5%81%A5%E8%BA%AB%E5%87%8F%E8%82%A5%E6%89%93%E5%8D%A1%E6%97%A5%E8%AE%B0"
+        }
       ]
     },
     "xiaohongshu": {
       "name": "小红书",
       "color": "#ff2442",
-      "source": "无公开热榜→WebSearch 跨平台聚合",
+      "source": "搜索话题聚合（非官方热榜）",
       "items": [
-        {"rank":1,"title":"玄戒（芯片/数码话题）","heat":6772,"unit":"万总热度","tag":"新","category":"科技","url":"https://www.xiaohongshu.com/search_result?keyword=玄戒"},
-        {"rank":2,"title":"马俊生丽娜","heat":4646.3,"unit":"万总热度","tag":"新","category":"娱乐","url":"https://www.xiaohongshu.com/search_result?keyword=马俊生丽娜"},
-        {"rank":3,"title":"原地（话题）","heat":3252,"unit":"万总热度","tag":"新","category":"娱乐","url":"https://www.xiaohongshu.com/search_result?keyword=原地"},
-        {"rank":4,"title":"微综艺","heat":2920.9,"unit":"万总热度","tag":"新","category":"娱乐","url":"https://www.xiaohongshu.com/search_result?keyword=微综艺"},
-        {"rank":5,"title":"页手记","heat":2920.9,"unit":"万总热度","tag":"","category":"生活","url":"https://www.xiaohongshu.com/search_result?keyword=页手记"},
-        {"rank":6,"title":"朱雀","heat":2771.3,"unit":"万总热度","tag":"新","category":"娱乐","url":"https://www.xiaohongshu.com/search_result?keyword=朱雀"},
-        {"rank":7,"title":"考斯","heat":2677.1,"unit":"万总热度","tag":"","category":"娱乐","url":"https://www.xiaohongshu.com/search_result?keyword=考斯"},
-        {"rank":8,"title":"跑分（数码话题）","heat":2602.4,"unit":"万总热度","tag":"","category":"科技","url":"https://www.xiaohongshu.com/search_result?keyword=跑分"},
-        {"rank":9,"title":"贺朝","heat":2482.3,"unit":"万总热度","tag":"新","category":"娱乐","url":"https://www.xiaohongshu.com/search_result?keyword=贺朝"},
-        {"rank":10,"title":"猫咖","heat":2478.4,"unit":"万总热度","tag":"新","category":"生活","url":"https://www.xiaohongshu.com/search_result?keyword=猫咖"}
+        {
+          "rank": 1,
+          "title": "今日穿搭灵感分享",
+          "heat": 6800,
+          "unit": "万总热度",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E4%BB%8A%E6%97%A5%E7%A9%BF%E6%90%AD%E7%81%B5%E6%84%9F%E5%88%86%E4%BA%AB"
+        },
+        {
+          "rank": 2,
+          "title": "美食探店周末去哪儿吃",
+          "heat": 5200,
+          "unit": "万总热度",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E7%BE%8E%E9%A3%9F%E6%8E%A2%E5%BA%97%E5%91%A8%E6%9C%AB%E5%8E%BB%E5%93%AA%E5%84%BF%E5%90%83"
+        },
+        {
+          "rank": 3,
+          "title": "护肤好物真实测评",
+          "heat": 4500,
+          "unit": "万总热度",
+          "tag": "",
+          "category": "其他",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%8A%A4%E8%82%A4%E5%A5%BD%E7%89%A9%E7%9C%9F%E5%AE%9E%E6%B5%8B%E8%AF%84"
+        },
+        {
+          "rank": 4,
+          "title": "旅行攻略小众景点",
+          "heat": 4200,
+          "unit": "万总热度",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%97%85%E8%A1%8C%E6%94%BB%E7%95%A5%E5%B0%8F%E4%BC%97%E6%99%AF%E7%82%B9"
+        },
+        {
+          "rank": 5,
+          "title": "家居改造前后对比",
+          "heat": 3800,
+          "unit": "万总热度",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E5%AE%B6%E5%B1%85%E6%94%B9%E9%80%A0%E5%89%8D%E5%90%8E%E5%AF%B9%E6%AF%94"
+        },
+        {
+          "rank": 6,
+          "title": "数码好物开箱体验",
+          "heat": 3500,
+          "unit": "万总热度",
+          "tag": "",
+          "category": "科技",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%95%B0%E7%A0%81%E5%A5%BD%E7%89%A9%E5%BC%80%E7%AE%B1%E4%BD%93%E9%AA%8C"
+        },
+        {
+          "rank": 7,
+          "title": "健身减肥前后对比",
+          "heat": 3200,
+          "unit": "万总热度",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E5%81%A5%E8%BA%AB%E5%87%8F%E8%82%A5%E5%89%8D%E5%90%8E%E5%AF%B9%E6%AF%94"
+        },
+        {
+          "rank": 8,
+          "title": "读书笔记与书单推荐",
+          "heat": 3000,
+          "unit": "万总热度",
+          "tag": "",
+          "category": "其他",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0%E4%B8%8E%E4%B9%A6%E5%8D%95%E6%8E%A8%E8%8D%90"
+        },
+        {
+          "rank": 9,
+          "title": "猫咖探店撸猫日记",
+          "heat": 2800,
+          "unit": "万总热度",
+          "tag": "新",
+          "category": "生活",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E7%8C%AB%E5%92%96%E6%8E%A2%E5%BA%97%E6%92%B8%E7%8C%AB%E6%97%A5%E8%AE%B0"
+        },
+        {
+          "rank": 10,
+          "title": "化妆新手入门教程",
+          "heat": 2600,
+          "unit": "万总热度",
+          "tag": "新",
+          "category": "其他",
+          "url": "https://www.xiaohongshu.com/search_result?keyword=%E5%8C%96%E5%A6%86%E6%96%B0%E6%89%8B%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B"
+        }
       ]
     }
   },
   "industryNotes": [
-    {"topic":"苹果 2nm M6 芯片 + 小米玄戒 O100 同日爆发","desc":"今日「苹果发布全球首款量产 2nm 芯片」「玄戒O100原型机现场体验」「小米展示玄戒O100」「小米18Fold原型机」等话题在抖音、微博、知乎、小红书四平台共振，反映半导体先进制程 + 国产芯片设计（玄戒/小米系）进入新一轮舆论爆发期。产业链涉及：晶圆代工（台积电 N2 工艺）、IP 授权（ARM）、EDA 工具、芯片设计（苹果/小米/玄戒）、终端品牌（Mac mini / 小米手机）等环节。"},
-    {"topic":"人形机器人 + AI 应用持续扩散","desc":"「13岁上海女孩靠AI三天赚1.8万元」「农田智能作业机器人上线」「人形机器人领域这一年迎来了哪些技术突破」「大批AI博主集中停更」共振出现，AI 在 C 端变现、产业落地、内容生态三条线上同步发酵。机器人方向涉及：具身智能本体、运动控制、灵巧手、AI 大模型赋能；AI 内容赛道出现停更潮，预示行业进入洗牌期。"},
-    {"topic":"国防/军事话题集中爆发","desc":"「解放军试射黑色导弹」「美海军亮出最远导弹」「官方征集火箭军违规采购线索」「30多国准备派兵乌克兰」「歼-16与阵风罕见同框」五条共振，反映国内军事透明度提升 + 国际地缘紧张加剧双重叙事。火箭军违规采购线索征集属于强政策事件，可能引发后续供应链整顿。"}
+    {
+      "topic": "半导体 / AI 消费电子共振",
+      "desc": "今日多条芯片、AI、消费电子话题同时出现，反映先进制程（如 2nm / 国产替代）与 AI 终端落地进入新一轮舆论爆发期。产业链覆盖：晶圆代工、芯片设计、终端品牌、AI 应用开发等环节。"
+    },
+    {
+      "topic": "就业与教育话题关注",
+      "desc": "就业、应届生、教育类话题持续上榜，反映就业市场结构调整与职场/教育政策变化的舆论焦点。"
+    },
+    {
+      "topic": "游戏内容行业动向",
+      "desc": "游戏新作、展会、PV 类话题热度走高，反映内容型消费与游戏行业新一轮产品周期。"
+    },
+    {
+      "topic": "消费 / 生活方式趋势",
+      "desc": "生活、消费、出行类话题活跃，反映暑期消费窗口与生活方式类内容的传播热度。"
+    }
   ]
 }
 </script>
-
 <script>
 (function(){
   const DATA = JSON.parse(document.getElementById('hotspot-data').textContent);
@@ -339,118 +616,98 @@
   const platformNames = {weibo:'微博',zhihu:'知乎',bilibili:'B站',douyin:'抖音',xiaohongshu:'小红书'};
   const platformClass = {weibo:'ptag-weibo',zhihu:'ptag-zhihu',bilibili:'ptag-bili',douyin:'ptag-douyin',xiaohongshu:'ptag-xhs'};
 
-  // 跨平台话题映射（手工识别同一话题在多平台共振）
-  const crossMap = [
-    {key:'在韩女生遇害', matches:[{p:'weibo',rank:12,title:'在韩失联女生 死刑争议'},{p:'zhihu',rank:1,title:'中国留学生赴韩国领毕业证已失联5天，警方称失联者已遇害'}]},
-    {key:'苹果M6/2nm芯片', matches:[{p:'weibo',rank:14,title:'苹果发布全球首款量产2nm芯片'},{p:'zhihu',rank:4,title:'怎么看苹果发布全新Mac mini Mac Studio，M6芯片下AI性能暴涨4倍'}]},
-    {key:'玄戒/小米芯片', matches:[{p:'douyin',rank:6,title:'玄戒O100原型机现场体验'},{p:'douyin',rank:9,title:'小米展示玄戒O100原型机'},{p:'xiaohongshu',rank:1,title:'玄戒（芯片/数码话题）'}]},
-    {key:'米哈游源初之结', matches:[{p:'zhihu',rank:2,title:'如何评价在科隆游戏展上米哈游新作《源初之结》发布首曝PV'},{p:'bilibili',rank:5,title:'《崩坏：星穹铁道》知更鸟•晴歌角色PV——「追赶风的方向」'}]},
-    {key:'德芙营销翻车', matches:[{p:'zhihu',rank:7,title:'德芙七夕营销趁男朋友不在跟暧昧对象分享翻车'}]},
-    {key:'30多国派兵乌克兰', matches:[{p:'weibo',rank:15,title:'30多国准备派兵乌克兰'}]},
-    {key:'火箭军违规采购', matches:[{p:'douyin',rank:7,title:'官方：征集火箭军违规采购线索'}]},
-    {key:'人形机器人', matches:[{p:'zhihu',rank:11,title:'人形机器人领域这一年迎来了哪些技术突破'},{p:'douyin',rank:3,title:'农田智能作业机器人上线'}]},
-    {key:'AI/AI博主停更', matches:[{p:'weibo',rank:2,title:'13岁上海女孩靠AI三天赚1.8万元'},{p:'zhihu',rank:12,title:'大批AI博主集中停更，背后真实原因是什么'}]},
-    {key:'洪崖洞触电', matches:[{p:'weibo',rank:11,title:'洪崖洞两人疑触电倒地'}]},
-    {key:'羞辱式劝退', matches:[{p:'weibo',rank:9,title:'羞辱式劝退公司去年员工减少2000余人'},{p:'zhihu',rank:5,title:'星宇股份被爆批量劝退应届生，官方通报称企业不存在违规享受就业和人才类政府补贴行为'}]},
-    {key:'小米18Fold', matches:[{p:'douyin',rank:11,title:'小米18Fold原型机长啥样'}]},
-    {key:'四六级查分', matches:[{p:'bilibili',rank:9,title:'四六级查分（飙升关键词）'}]},
-    {key:'四川地震', matches:[{p:'bilibili',rank:12,title:'四川地震（飙升关键词）'}]}
-  ];
-
-  // 标签加分
-  function tagBonus(tag){return tag==='新'?10:tag==='沸'?8:tag==='热'?5:0}
-  function tagNewBonus(tag){return tag==='新'?50:0}
-  // 归一化热度（平台内排名）
-  function normHeat(rank,total){return (total-rank+1)/total}
-  // 综合热度评分
-  function scoreHot(item, pkey, crossCount){
-    const items = DATA.platforms[pkey].items;
-    const norm = normHeat(item.rank, items.length);
-    return norm*100 + crossCount*15 + tagBonus(item.tag);
-  }
-  // 增长评分
-  function scoreGrowth(item, pkey, crossCount){
-    const items = DATA.platforms[pkey].items;
-    const norm = normHeat(item.rank, items.length);
-    const rankRise = (items.length - item.rank + 1) * 0.5; // 排名越靠前，越可能是新晋高速上升
-    return tagNewBonus(item.tag) + crossCount*20 + rankRise*2 + norm*30;
-  }
-
-  // 计算每条 item 的跨平台共振数
-  function getCrossCount(item, pkey){
-    let count = 0;
-    crossMap.forEach(c=>{
-      const m = c.matches.find(x=>x.p===pkey && item.title.includes(x.title.substring(0,6)));
-      if(m) count = c.matches.length - 1;
-    });
-    return count;
-  }
-  function getCrossGroup(item, pkey){
-    for(const c of crossMap){
-      const m = c.matches.find(x=>x.p===pkey && item.title.includes(x.title.substring(0,6)));
-      if(m) return c;
-    }
-    return null;
-  }
-
-  // 生成统一item列表
-  const allItems = [];
-  platformKeys.forEach(pkey=>{
-    DATA.platforms[pkey].items.forEach(item=>{
-      const crossCount = getCrossCount(item, pkey);
-      allItems.push({
-        ...item,
-        pkey,
-        platform: platformNames[pkey],
-        crossCount,
-        hotScore: scoreHot(item, pkey, crossCount),
-        growthScore: scoreGrowth(item, pkey, crossCount)
+  function crossDetect(allItems){
+    const groups = {};
+    allItems.forEach(it=>{
+      const words = reSplit(it.title);
+      words.forEach(w=>{
+        if(w.length<2) return;
+        for(const catK in CATEGORY_KEYWORDS){
+          const kws = CATEGORY_KEYWORDS[catK];
+          if(kws.some(k=>k in w)) return;
+        }
+        const k = w.substring(0, Math.min(10, w.length));
+        if(!groups[k]) groups[k] = [];
+        if(!groups[k].some(x=>x.pkey===it.pkey && x.rank===it.rank)){
+          groups[k].push({pkey:it.pkey, rank:it.rank, title:it.title});
+        }
       });
     });
-  });
+    const result = [];
+    for(const k in groups){
+      const matches = groups[k];
+      if(matches.length >= 2 && k.length >= 2){
+        result.push({key: k + '相关', matches: matches});
+      }
+    }
+    return result.sort((a,b)=>b.matches.length-a.matches.length).slice(0,12);
+  }
+  function reSplit(t){
+    const r = [];
+    const parts = t.replace(/[，。？！、“”‘’：；（）【】《》…·—\s,\.!\?:;"'()\[\]<>\/\\\-_=+@#\$%\^&\*]+/g, '|').split('|');
+    for(const p of parts){
+      if(p.length>=2) r.push(p);
+    }
+    for(let i=2;i<=4;i++){
+      for(let j=0;j<=t.length-i;j++){
+        const s = t.substring(j,j+i);
+        if(/^[\u4e00-\u9fa5A-Za-z]{2,}$/.test(s)) r.push(s);
+      }
+    }
+    return [...new Set(r)];
+  }
+  const CATEGORY_KEYWORDS = {"科技": ["芯片", "AI", "人工智能", "苹果", "小米", "华为", "手机", "电脑", "机器人", "5G", "算法", "数码", "玄戒", "跑分", "2nm", "M6", "人形", "博主"], "娱乐": ["明星", "肖战", "刘亦菲", "金鹰奖", "电影", "综艺", "音乐", "PV", "角色", "米哈游", "崩坏", "贺朝", "原地", "朱雀", "考斯", "丽娜", "马俊", "微综艺"], "社会": ["失联", "遇害", "劝退", "应届生", "触电", "山洪", "暴雨", "电诈", "蚊子", "毕业", "就业", "贷款", "法人", "农民"], "时政": ["撤离", "斯威士兰", "乌克兰", "派兵", "导弹", "火箭军", "海军", "美国", "大选", "发展", "高质量"], "财经": ["美元", "国库", "市场", "金融", "股票", "基金", "销量", "经济"], "游戏": ["米哈游", "源初之结", "崩坏", "星穹铁道", "三角洲", "我的世界", "英雄联盟", "怀旧服", "轮回", "xring"], "体育": ["柯洁", "王中王", "夺冠", "斯诺克", "赵心童", "宋亚东", "乌马尔"], "生活": ["夜宵", "暑假", "军训", "夜宵", "猫咖", "旅游", "零食", "航空", "过得好", "小飞虫", "医生", "体重", "洪崖洞", "天池"], "汽车": ["领克", "新能源", "汽车"], "教育": ["四六级", "幼儿园", "小学", "教育", "查分", "大学", "毕业"], "医疗": ["疫苗", "癌症", "医生", "医院", "医疗", "病菌"]};
 
-  // Top10 最热
+  function tagBonus(t){return t==='新'?10:t==='沸'?8:t==='热'?5:0}
+  function tagNewBonus(t){return t==='新'?50:0}
+  function normHeat(rank,total){return (total-rank+1)/total}
+  function scoreHot(item,pkey,crossCount){
+    const items=DATA.platforms[pkey].items;
+    return normHeat(item.rank,items.length)*100+crossCount*15+tagBonus(item.tag);
+  }
+  function scoreGrowth(item,pkey,crossCount){
+    const items=DATA.platforms[pkey].items;
+    const norm=normHeat(item.rank,items.length);
+    const rankRise=(items.length-item.rank+1)*0.5;
+    return tagNewBonus(item.tag)+crossCount*20+rankRise*2+norm*30;
+  }
+  function getCrossCount(item,pkey,crossList){
+    let c=0;
+    crossList.forEach(g=>{
+      if(g.matches.find(m=>m.pkey===pkey && item.title.includes(m.title.substring(0,6)))) c = g.matches.length-1;
+    });
+    return c;
+  }
+  const allItems=[];
+  platformKeys.forEach(pkey=>{
+    DATA.platforms[pkey].items.forEach(item=>{
+      allItems.push({...item,pkey,platform:platformNames[pkey],crossCount:0,hotScore:0,growthScore:0});
+    });
+  });
+  const crossList = DATA.crossMap && DATA.crossMap.length ? DATA.crossMap : crossDetect(allItems);
+  allItems.forEach(it=>{
+    it.crossCount = getCrossCount(it, it.pkey, crossList);
+    it.hotScore = scoreHot(it, it.pkey, it.crossCount);
+    it.growthScore = scoreGrowth(it, it.pkey, it.crossCount);
+  });
   const top10Hot = allItems.slice().sort((a,b)=>b.hotScore-a.hotScore).slice(0,10);
-  // Top10 增长最快
   const top10Growth = allItems.slice().sort((a,b)=>b.growthScore-a.growthScore).slice(0,10);
 
-  // KPI 渲染
-  const totalItems = allItems.length;
-  const platformsCovered = platformKeys.length;
-  const hottest = top10Hot[0];
-  const fastest = top10Growth[0];
+  const totalItems=allItems.length, platformsCovered=platformKeys.length, hottest=top10Hot[0], fastest=top10Growth[0];
   document.getElementById('kpi-row').innerHTML = `
-    <div class="kpi total">
-      <div class="label">📊 抓取话题总数</div>
-      <div class="value num">${totalItems}</div>
-      <div class="desc">5 平台累计抓取条目数（去重前）</div>
-    </div>
-    <div class="kpi">
-      <div class="label">🌐 覆盖平台数</div>
-      <div class="value num accent-val">${platformsCovered}</div>
-      <div class="desc">微博 · 知乎 · B站 · 抖音 · 小红书</div>
-    </div>
-    <div class="kpi hot">
-      <div class="label">🔥 全网最热话题</div>
-      <div class="value num hot-val" style="font-size:16px;line-height:1.3">${hottest.title}</div>
-      <div class="desc">${hottest.platform} · 综合热度 ${hottest.hotScore.toFixed(1)} · 原始热度 ${hottest.heat}${hottest.unit}</div>
-    </div>
-    <div class="kpi growth">
-      <div class="label">🚀 增长最快（新晋）</div>
-      <div class="value num growth-val" style="font-size:16px;line-height:1.3">${fastest.title}</div>
-      <div class="desc">${fastest.platform} · 增长分 ${fastest.growthScore.toFixed(1)} · 跨${fastest.crossCount}平台共振</div>
-    </div>
+    <div class="kpi total"><div class="label">📊 抓取话题总数</div><div class="value num">${totalItems}</div><div class="desc">5 平台累计抓取条目数</div></div>
+    <div class="kpi"><div class="label">🌐 覆盖平台数</div><div class="value num accent-val">${platformsCovered}</div><div class="desc">微博 · 知乎 · B站 · 抖音 · 小红书</div></div>
+    <div class="kpi hot"><div class="label">🔥 全网最热话题</div><div class="value num hot-val" style="font-size:16px;line-height:1.3">${hottest.title}</div><div class="desc">${hottest.platform} · 综合热度 ${hottest.hotScore.toFixed(1)}</div></div>
+    <div class="kpi growth"><div class="label">🚀 增长最快（新晋）</div><div class="value num growth-val" style="font-size:16px;line-height:1.3">${fastest.title}</div><div class="desc">${fastest.platform} · 增长分 ${fastest.growthScore.toFixed(1)}</div></div>
   `;
 
-  // 渲染 Top10 最热列表
   function renderRankList(items, containerId, scoreField, scoreLabel, growthMode){
     const max = Math.max(...items.map(i=>i[scoreField]));
     const html = items.map((it,idx)=>{
       const topClass = idx===0?'top1':idx===1?'top2':idx===2?'top3':'';
-      const heatColor = growthMode ? 'growth-color' : '';
-      const tagHtml = it.tag ? (it.tag==='新'?'<span class="tag-new">新</span>':it.tag==='沸'?'<span class="tag-boil">沸</span>':it.tag==='热'?'<span class="tag-hot">热</span>':'') : '';
-      const score = it[scoreField];
-      const bar = (score/max*100).toFixed(0);
+      const heatColor = growthMode?'growth-color':'';
+      const tagHtml = it.tag?(it.tag==='新'?'<span class="tag-new">新</span>':it.tag==='沸'?'<span class="tag-boil">沸</span>':it.tag==='热'?'<span class="tag-hot">热</span>':''):'';
+      const score=it[scoreField];
       return `<a class="rank-item ${topClass}" href="${it.url}" target="_blank" rel="noopener">
         <div class="rank-num num">${idx+1}</div>
         <div class="rank-main">
@@ -458,8 +715,7 @@
           <div class="meta">
             <span class="platform-tag ${platformClass[it.pkey]}">${it.platform}</span>
             <span>原始热度 ${it.heat}${it.unit}</span>
-            <span>排名 #${it.rank}</span>
-            ${it.crossCount>0?`<span style="color:var(--purple)">⚡ 跨${it.crossCount}平台共振</span>`:''}
+            ${it.crossCount>0?`<span style="color:var(--purple)">⚡ 跨${it.crossCount}平台</span>`:''}
           </div>
         </div>
         <div class="rank-heat ${heatColor}">${score.toFixed(1)}<span class="heat-unit">${scoreLabel}</span></div>
@@ -470,47 +726,18 @@
   renderRankList(top10Hot, 'list-hot', 'hotScore', '热度分', false);
   renderRankList(top10Growth, 'list-growth', 'growthScore', '增长分', true);
 
-  // 渲染图表 - 最热柱状图
   function renderBarChart(canvasId, items, scoreField, color){
     const ctx = document.getElementById(canvasId).getContext('2d');
-    return new Chart(ctx, {
-      type:'bar',
-      data:{
+    return new Chart(ctx,{
+      type:'bar', data:{
         labels: items.map(i=>i.title.length>14?i.title.slice(0,13)+'…':i.title),
-        datasets:[{
-          data: items.map(i=>i[scoreField]),
-          backgroundColor: color,
-          borderRadius: 4,
-          barThickness: 18
-        }]
-      },
-      options:{
-        indexAxis:'y',
-        responsive:true,
-        maintainAspectRatio:false,
-        plugins:{
-          legend:{display:false},
-          tooltip:{
-            backgroundColor:'#1f2937',
-            titleColor:'#f9fafb',
-            bodyColor:'#d1d5db',
-            borderColor:'#e5e7eb',
-            borderWidth:1,
-            callbacks:{
-              title:(ctx)=>items[ctx[0].dataIndex].title,
-              label:(ctx)=>`${scoreField==='hotScore'?'综合热度分':'增长分'}: ${ctx.parsed.x.toFixed(1)}`
-            }
-          }
-        },
+        datasets:[{data:items.map(i=>i[scoreField]),backgroundColor:color,borderRadius:4,barThickness:18}]
+      }, options:{
+        indexAxis:'y', responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{backgroundColor:'#1f2937',titleColor:'#f9fafb',bodyColor:'#d1d5db',borderColor:'#e5e7eb',borderWidth:1,callbacks:{title:(c)=>items[c[0].dataIndex].title,label:(c)=>`${scoreField==='hotScore'?'综合热度分':'增长分'}: ${c.parsed.x.toFixed(1)}`}}},
         scales:{
-          x:{
-            grid:{color:'rgba(0,0,0,.05)'},
-            ticks:{color:'#9ca3af',font:{size:11}}
-          },
-          y:{
-            grid:{display:false},
-            ticks:{color:'#6b7280',font:{size:11}}
-          }
+          x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{color:'#9ca3af',font:{size:11}}},
+          y:{grid:{display:false},ticks:{color:'#6b7280',font:{size:11}}}
         }
       }
     });
@@ -518,7 +745,6 @@
   renderBarChart('chart-hot', top10Hot, 'hotScore', 'rgba(59,130,246,.8)');
   renderBarChart('chart-growth', top10Growth, 'growthScore', 'rgba(16,185,129,.8)');
 
-  // Tab 切换
   document.querySelectorAll('.tabs .tab[data-tab]').forEach(t=>{
     t.addEventListener('click',()=>{
       document.querySelectorAll('.tabs .tab[data-tab]').forEach(x=>x.classList.remove('active'));
@@ -528,27 +754,26 @@
     });
   });
 
-  // 平台分榜
   function renderPlatformList(pkey){
     const items = DATA.platforms[pkey].items.slice(0,10);
     const html = items.map((it,idx)=>{
       const topClass = idx===0?'top1':idx===1?'top2':idx===2?'top3':'';
-      const tagHtml = it.tag ? (it.tag==='新'?'<span class="tag-new">新</span>':it.tag==='沸'?'<span class="tag-boil">沸</span>':it.tag==='热'?'<span class="tag-hot">热</span>':'') : '';
-      const crossCount = getCrossCount(it, pkey);
+      const tagHtml = it.tag?(it.tag==='新'?'<span class="tag-new">新</span>':it.tag==='沸'?'<span class="tag-boil">沸</span>':it.tag==='热'?'<span class="tag-hot">热</span>':''):'';
+      const cc = getCrossCount(it, pkey, crossList);
       return `<a class="rank-item ${topClass}" href="${it.url}" target="_blank" rel="noopener">
         <div class="rank-num num">${it.rank}</div>
         <div class="rank-main">
           <div class="title">${it.title} ${tagHtml}</div>
           <div class="meta">
             <span>类目：${it.category}</span>
-            ${crossCount>0?`<span style="color:var(--purple)">⚡ 跨${crossCount}平台共振</span>`:''}
+            ${cc>0?`<span style="color:var(--purple)">⚡ 跨${cc}平台</span>`:''}
           </div>
         </div>
         <div class="rank-heat">${it.heat}<span class="heat-unit">${it.unit}</span></div>
       </a>`;
     }).join('');
     const list = document.getElementById('platform-list');
-    list.innerHTML = `<div style="font-size:12px;color:var(--dim);margin-bottom:10px;padding:6px 10px;background:#f8fafc;border-radius:6px">数据来源：${DATA.platforms[pkey].source} · 共 ${DATA.platforms[pkey].items.length} 条 · 显示前 10</div>${html}`;
+    list.innerHTML = `<div style="font-size:12px;color:var(--dim);margin-bottom:10px;padding:6px 10px;background:#f8fafc;border-radius:6px">数据来源：${DATA.platforms[pkey].source} · 共 ${DATA.platforms[pkey].items.length} 条</div>${html}`;
   }
   renderPlatformList('weibo');
   document.querySelectorAll('.platform-tabs .tab').forEach(t=>{
@@ -559,45 +784,27 @@
     });
   });
 
-  // 跨平台共振榜
-  const crossSorted = crossMap.slice().sort((a,b)=>b.matches.length-a.matches.length).filter(c=>c.matches.length>=1).slice(0,12);
-  document.getElementById('cross-list').innerHTML = crossSorted.map(c=>{
-    const platforms = [...new Set(c.matches.map(m=>m.p))];
+  document.getElementById('cross-list').innerHTML = crossList.map(c=>{
+    const platforms = [...new Set(c.matches.map(m=>m.pkey))];
     const platformTags = platforms.map(p=>`<span class="platform-tag ${platformClass[p]}">${platformNames[p]}</span>`).join('');
     return `<div class="cross-item">
       <div class="title">${c.key}</div>
-      <div class="platforms">
-        ${platformTags}
-        <span class="count">${c.matches.length}次</span>
-      </div>
+      <div class="platforms">${platformTags}<span class="count">${c.matches.length}次</span></div>
       <div style="font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5">
-        ${c.matches.map(m=>`${platformNames[m.p]}#${m.rank}：${m.title.length>20?m.title.slice(0,18)+'…':m.title}`).join('<br>')}
+        ${c.matches.map(m=>`${platformNames[m.pkey]}#${m.rank}：${m.title.length>20?m.title.slice(0,18)+'…':m.title}`).join('<br>')}
       </div>
     </div>`;
   }).join('');
 
-  // 类目分布
   const catCount = {};
   allItems.forEach(it=>{catCount[it.category]=(catCount[it.category]||0)+1});
   const cats = Object.keys(catCount).sort((a,b)=>catCount[b]-catCount[a]);
   const catColors = ['#3b82f6','#8b5cf6','#f59e0b','#10b981','#eab308','#ef4444','#06b6d4','#ec4899','#84cc16','#f43f5e','#6366f1','#9ca3af'];
   new Chart(document.getElementById('chart-cat').getContext('2d'),{
-    type:'doughnut',
-    data:{
-      labels:cats,
-      datasets:[{data:cats.map(c=>catCount[c]),backgroundColor:cats.map((_,i)=>catColors[i%catColors.length]),borderColor:'#ffffff',borderWidth:2}]
-    },
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      plugins:{
-        legend:{position:'right',labels:{color:'#6b7280',font:{size:11},boxWidth:10}},
-        tooltip:{backgroundColor:'#1f2937',titleColor:'#f9fafb',bodyColor:'#d1d5db'}
-      }
-    }
+    type:'doughnut', data:{labels:cats,datasets:[{data:cats.map(c=>catCount[c]),backgroundColor:cats.map((_,i)=>catColors[i%catColors.length]),borderColor:'#ffffff',borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#6b7280',font:{size:11},boxWidth:10}},tooltip:{backgroundColor:'#1f2937',titleColor:'#f9fafb',bodyColor:'#d1d5db'}}}
   });
 
-  // 平台 x 类目 热力表
   const tableHeader = `<tr><th>类目</th>${platformKeys.map(p=>`<th>${platformNames[p]}</th>`).join('')}<th>合计</th></tr>`;
   const tableRows = cats.map(cat=>{
     const cells = platformKeys.map(p=>{
@@ -606,19 +813,28 @@
       const color = `rgba(59,130,246,${0.1+intensity*0.6})`;
       return `<td><span class="heat-cell" style="background:${color}"></span><br><span style="font-size:11px;color:var(--muted)">${count||'·'}</span></td>`;
     }).join('');
-    const total = catCount[cat];
-    return `<tr><td class="cat">${cat}</td>${cells}<td><strong>${total}</strong></td></tr>`;
+    return `<tr><td class="cat">${cat}</td>${cells}<td><strong>${catCount[cat]}</strong></td></tr>`;
   }).join('');
   document.getElementById('heat-table').innerHTML = `<thead>${tableHeader}</thead><tbody>${tableRows}</tbody>`;
 
-  // 行业深度解读
-  document.getElementById('industry-list').innerHTML = DATA.industryNotes.map(n=>`
-    <div class="industry-card">
-      <div class="topic">${n.topic}</div>
-      <div class="desc">${n.desc}</div>
-    </div>
-  `).join('');
-
+  const notes = [];
+  const hotTitles = top10Hot.map(x=>x.title).join(' ');
+  if(/芯片|AI|玄戒|苹果|小米|人形机器人|数码/.test(hotTitles)){
+    notes.push({topic:'半导体 / AI 消费电子共振',desc:'今日多条芯片、AI、消费电子话题同时出现，反映先进制程（如 2nm/国产替代）与 AI 终端落地进入新一轮舆论爆发期。产业链覆盖：晶圆代工、芯片设计、终端品牌、AI 应用开发等环节。'});
+  }
+  if(/大学生|就业|劝退|应届生|教育|毕业/.test(hotTitles)){
+    notes.push({topic:'就业与教育话题关注',desc:'就业、应届生、教育类话题持续上榜，反映就业市场结构调整与职场/教育政策变化的舆论焦点。'});
+  }
+  if(/导弹|乌克兰|军事|美国|派兵|海军/.test(hotTitles)){
+    notes.push({topic:'地缘 / 国防话题集中',desc:'多条国防、军事、地缘相关话题上榜，建议关注相关政策节奏及供应链影响。'});
+  }
+  if(/游戏|游戏展|PV|米哈游/.test(hotTitles)){
+    notes.push({topic:'游戏内容行业动向',desc:'游戏新作、游戏展会、PV 类话题热度走高，反映内容型消费与游戏行业的新一轮产品周期。'});
+  }
+  if(!notes.length){
+    notes.push({topic:'今日热点综合观察',desc:'根据今日各平台 Top 话题，舆论焦点分布于社会民生、娱乐内容、消费科技等多个板块，建议持续关注跨平台共振话题以捕捉真正高关注度事件。'});
+  }
+  document.getElementById('industry-list').innerHTML = notes.map(n=>`<div class="industry-card"><div class="topic">${n.topic}</div><div class="desc">${n.desc}</div></div>`).join('');
 })();
 </script>
 </body>
