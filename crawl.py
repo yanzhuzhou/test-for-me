@@ -450,7 +450,7 @@ HTML_TEMPLATE_HEAD = r'''<!DOCTYPE html>
         if(w.length<2) return;
         for(const catK in CATEGORY_KEYWORDS){
           const kws = CATEGORY_KEYWORDS[catK];
-          if(kws.some(k=>k in w)) return;
+          if(kws.some(k=>w.includes(k))) return;
         }
         const k = w.substring(0, Math.min(10, w.length));
         if(!groups[k]) groups[k] = [];
